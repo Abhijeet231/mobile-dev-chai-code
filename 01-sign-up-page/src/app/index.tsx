@@ -5,6 +5,9 @@ import {
   Image,
   TextInput,
   Pressable,
+  KeyboardAvoidingView,
+  Platform,
+  ScrollView,
 } from "react-native";
 import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
@@ -18,150 +21,175 @@ export default function Index() {
   return (
     <SafeAreaProvider>
       <SafeAreaView style={{ flex: 1 }}>
-        <View
-          style={{
-            flexDirection: "row",
-            alignItems: "center",
-            justifyContent: "center",
-            marginTop: 20,
-          }}
+        <KeyboardAvoidingView
+          style={{ flex: 1, padding: 5 }}
+          behavior={Platform.OS === "ios" ? "padding" : "height"}
         >
-          <Entypo name="user" size={24} color={"black"} />
-        </View>
-
-        <View
-          style={{
-            flexDirection: "row",
-            alignItems: "center",
-            justifyContent: "center",
-            marginTop: 20,
-          }}
-        >
-          <View style={{ alignItems: "center", justifyContent: "center" }}>
-            <Text
-              style={{
-                color: "green",
-                marginLeft: 5,
-                fontWeight: "bold",
-                fontSize: 20,
-              }}
-            >
-              {" "}
-              Sign Up{" "}
-            </Text>
-
-            <Text
-              style={{
-                color: "#3f4a21",
-                marginLeft: 5,
-                fontSize: 14,
-                marginTop: 5,
-              }}
-            >
-              Create an account, It's free.
-            </Text>
-          </View>
-        </View>
-
-        {/* Email Input*/}
-        <View style={{ margin: 15 }}>
-          <Text
-            style={{
-              marginTop: 30,
-              fontWeight: "700",
-              color: "gray",
-              margin: 10,
+          <ScrollView
+            contentContainerStyle={{
+              flexGrow: 1,
+              padding: 5,
             }}
+            keyboardShouldPersistTaps="handled"
           >
-            Email Address
-          </Text>
+            <View>
+              <View
+                style={{
+                  flexDirection: "row",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  marginTop: 20,
+                }}
+              >
+                <Entypo name="user" size={24} color={"black"} />
+              </View>
 
-          <View style={styles.inputContainer}>
-            <Fontisto color={"green"} size={20} name="email" />
-            <TextInput style={styles.input} placeholder="Enter Your Email..." />
-          </View>
-        </View>
+              <View
+                style={{
+                  flexDirection: "row",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  marginTop: 20,
+                }}
+              >
+                <View
+                  style={{ alignItems: "center", justifyContent: "center" }}
+                >
+                  <Text
+                    style={{
+                      color: "green",
+                      marginLeft: 5,
+                      fontWeight: "bold",
+                      fontSize: 20,
+                    }}
+                  >
+                    {" "}
+                    Sign Up{" "}
+                  </Text>
 
-        {/* Password Input*/}
-        <View style={{ margin: 15 }}>
-          <Text
-            style={{
-              fontWeight: "700",
-              color: "gray",
-              margin: 10,
-            }}
-          >
-            Password
-          </Text>
+                  <Text
+                    style={{
+                      color: "#3f4a21",
+                      marginLeft: 5,
+                      fontSize: 14,
+                      marginTop: 5,
+                    }}
+                  >
+                    Create an account, It's free.
+                  </Text>
+                </View>
+              </View>
 
-          <View style={styles.inputContainer}>
-            <Feather name="lock" size={20} color="green" />
-            <TextInput style={styles.input} placeholder="Enter Your Password..." />
-          </View>
-        </View>
+              {/* Email Input*/}
+              <View style={{ margin: 15 }}>
+                <Text
+                  style={{
+                    marginTop: 30,
+                    fontWeight: "700",
+                    color: "gray",
+                    margin: 10,
+                  }}
+                >
+                  Email Address
+                </Text>
 
-        {/* Sign In Button */}
-        <Pressable
-          style={({ pressed }) => [styles.signIn, pressed && { opacity: 0.5 }]}
-          onPress={() => alert("User Sign In Successfully!")}
-        >
-          <Text style={styles.signInText}>Sign In</Text>
-        </Pressable>
+                <View style={styles.inputContainer}>
+                  <Fontisto color={"green"} size={20} name="email" />
+                  <TextInput
+                    style={styles.input}
+                    placeholder="Enter Your Email..."
+                  />
+                </View>
+              </View>
 
-        <View style={styles.socials}>
-          <View style={styles.socialItem}>
-            <Feather name="facebook" size={24} color="black" />
-          </View>
+              {/* Password Input*/}
+              <View style={{ margin: 15 }}>
+                <Text
+                  style={{
+                    fontWeight: "700",
+                    color: "gray",
+                    margin: 10,
+                  }}
+                >
+                  Password
+                </Text>
 
-          <View style={styles.socialItem}>
-            <AntDesign name="google" size={24} color="black" />
-          </View>
+                <View style={styles.inputContainer}>
+                  <Feather name="lock" size={20} color="green" />
+                  <TextInput
+                    style={styles.input}
+                    placeholder="Enter Your Password..."
+                  />
+                </View>
+              </View>
 
-          <View style={styles.socialItem}>
-            <Entypo name="instagram" size={24} color="black" />
-          </View>
-        </View>
+              {/* Sign In Button */}
+              <Pressable
+                style={({ pressed }) => [
+                  styles.signIn,
+                  pressed && { opacity: 0.5 },
+                ]}
+                onPress={() => alert("User Sign In Successfully!")}
+              >
+                <Text style={styles.signInText}>Sign In</Text>
+              </Pressable>
 
-        {/* End Section*/}
-        <View
-          style={{
-            marginTop: 35,
-            alignItems: "center",
-          }}
-        >
-          <Text
-            style={{
-              fontSize: 15,
-              color: "#666",
-            }}
-          >
-            Already have an account?{" "}
-            <Text
-              style={{
-                color: "green",
-                fontWeight: "bold",
-              }}
-            >
-              Sign In
-            </Text>
-          </Text>
+              <View style={styles.socials}>
+                <View style={styles.socialItem}>
+                  <Feather name="facebook" size={24} color="black" />
+                </View>
 
-          <Text
-            style={{
-              marginTop: 15,
-              color: "green",
-              fontWeight: "600",
-              fontSize: 14,
-            }}
-          >
-            Forgot your password?
-          </Text>
-        </View>
+                <View style={styles.socialItem}>
+                  <AntDesign name="google" size={24} color="black" />
+                </View>
+
+                <View style={styles.socialItem}>
+                  <Entypo name="instagram" size={24} color="black" />
+                </View>
+              </View>
+
+              {/* End Section*/}
+              <View
+                style={{
+                  marginTop: 35,
+                  alignItems: "center",
+                }}
+              >
+                <Text
+                  style={{
+                    fontSize: 15,
+                    color: "#666",
+                  }}
+                >
+                  Already have an account?{" "}
+                  <Text
+                    style={{
+                      color: "green",
+                      fontWeight: "bold",
+                    }}
+                  >
+                    Sign In
+                  </Text>
+                </Text>
+
+                <Text
+                  style={{
+                    marginTop: 15,
+                    color: "green",
+                    fontWeight: "600",
+                    fontSize: 14,
+                  }}
+                >
+                  Forgot your password?
+                </Text>
+              </View>
+            </View>
+          </ScrollView>
+        </KeyboardAvoidingView>
       </SafeAreaView>
     </SafeAreaProvider>
   );
 }
-
 
 const styles = StyleSheet.create({
   input: {
