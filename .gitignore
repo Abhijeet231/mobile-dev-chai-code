@@ -1,0 +1,87 @@
+# =========================================================
+# ROOT .gitignore for Mobile Dev Cohort Repo
+# Works for all Expo projects inside subfolders
+# =========================================================
+
+# -----------------------------
+# Dependencies
+# -----------------------------
+node_modules/
+
+# -----------------------------
+# Expo
+# -----------------------------
+.expo/
+dist/
+web-build/
+expo-env.d.ts
+
+# -----------------------------
+# Native / Build Files
+# -----------------------------
+.kotlin/
+*.orig.*
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+*.pem
+
+# -----------------------------
+# Metro
+# -----------------------------
+.metro-health-check*
+
+# -----------------------------
+# Debug Logs
+# -----------------------------
+npm-debug.*
+yarn-debug.*
+yarn-error.*
+
+# -----------------------------
+# Environment Files
+# -----------------------------
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+.env*.local
+
+# -----------------------------
+# TypeScript
+# -----------------------------
+*.tsbuildinfo
+
+# -----------------------------
+# macOS
+# -----------------------------
+.DS_Store
+
+# -----------------------------
+# Generated Native Folders
+# (for Expo prebuild)
+# -----------------------------
+ios/
+android/
+
+# -----------------------------
+# Temporary / Cache
+# -----------------------------
+.cache/
+tmp/
+temp/
+
+# -----------------------------
+# Coverage
+# -----------------------------
+coverage/
+
+# -----------------------------
+# Optional
+# Remove if you WANT these tracked
+# -----------------------------
+*.apk
+*.aab
